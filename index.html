@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Qasem | Cyber Security Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #0d0010;
+    --purple-dark: #1a0028;
+    --purple-mid: #3d0060;
+    --purple-bright: #8b00ff;
+    --purple-glow: #bf7fff;
+    --purple-accent: #d966ff;
+    --black: #000000;
+    --black-card: #0a0010;
+    --white: #f0e6ff;
+    --white-dim: #b39ddb;
+    --green-cyber: #00ff9d;
+    --red-alert: #ff003c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: var(--purple-bright);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s, opacity 0.2s;
+    box-shadow: 0 0 12px var(--purple-bright), 0 0 24px var(--purple-glow);
+    transform: translate(-50%, -50%);
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--purple-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.2s, height 0.2s, opacity 0.2s;
+    opacity: 0.6;
+  }
+
+  /* Scanlines overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.07) 2px,
+      rgba(0,0,0,0.07) 4px
+    );
+    pointer-events: none;
+    z-index: 8888;
+  }
+
+  /* Noise texture */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 8887;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.95), transparent);
+    border-bottom: 1px solid rgba(139,0,255,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--purple-bright);
+    text-shadow: 0 0 20px var(--purple-bright);
+    letter-spacing: 3px;
+  }
+
+  .nav-logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--white-dim);
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s, text-shadow 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--purple-bright);
+    transition: width 0.3s;
+    box-shadow: 0 0 8px var(--purple-bright);
+  }
+
+  .nav-links a:hover { color: var(--purple-accent); text-shadow: 0 0 10px var(--purple-accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(61,0,96,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(139,0,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 10% 10%, rgba(139,0,255,0.08) 0%, transparent 50%),
+      #000000;
+  }
+
+  /* Grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(139,0,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,0,255,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green-cyber);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeInUp 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--green-cyber);
+    box-shadow: 0 0 8px var(--green-cyber);
+  }
+
+  .hero-name {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+    animation: fadeInUp 0.8s 0.1s ease both;
+  }
+
+  .hero-name .line1 { color: var(--white); display: block; }
+  .hero-name .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--purple-bright);
+    display: block;
+    text-shadow: 0 0 40px rgba(139,0,255,0.3);
+  }
+
+  .hero-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    color: var(--purple-accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.8s 0.2s ease both;
+    text-shadow: 0 0 20px var(--purple-accent);
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+    max-width: 580px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    animation: fadeInUp 0.8s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.8s 0.4s ease both;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--purple-bright);
+    text-shadow: 0 0 20px var(--purple-bright);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--white-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s 0.5s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    background: var(--purple-bright);
+    color: var(--white);
+    border: none;
+    text-decoration: none;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(139,0,255,0.5);
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--purple-accent);
+    box-shadow: 0 0 40px rgba(139,0,255,0.8), 0 0 80px rgba(139,0,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    background: transparent;
+    color: var(--purple-accent);
+    border: 1px solid var(--purple-mid);
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--purple-bright);
+    color: var(--white);
+    background: rgba(139,0,255,0.1);
+    box-shadow: 0 0 20px rgba(139,0,255,0.3);
+  }
+
+  /* Floating hex decorations */
+  .hex-deco {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hex-deco svg { filter: drop-shadow(0 0 30px var(--purple-bright)); }
+
+  /* Section styles */
+  section { padding: 100px 60px; position: relative; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+
+  .section-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    color: var(--purple-bright);
+    opacity: 0.6;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(139,0,255,0.5), transparent);
+  }
+
+  /* ABOUT */
+  #about { background: var(--purple-deep); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+    font-weight: 300;
+  }
+
+  .about-text strong { color: var(--purple-accent); font-weight: 600; }
+
+  .gpa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(139,0,255,0.1);
+    border: 1px solid rgba(139,0,255,0.3);
+    padding: 6px 16px;
+    margin: 16px 0;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .gpa-badge span {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    color: var(--green-cyber);
+  }
+
+  .about-info { display: flex; flex-direction: column; gap: 20px; }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 24px;
+    background: rgba(139,0,255,0.04);
+    border-left: 2px solid var(--purple-mid);
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .info-item:hover {
+    border-color: var(--purple-bright);
+    background: rgba(139,0,255,0.08);
+  }
+
+  .info-key {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--purple-accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .info-val {
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* SKILLS */
+  #skills { background: #000; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-card {
+    background: var(--black-card);
+    border: 1px solid rgba(139,0,255,0.12);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 1px;
+    background: var(--purple-bright);
+    transform-origin: right;
+    transition: width 0.4s;
+  }
+
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 40px;
+    background: var(--purple-bright);
+    transition: height 0.4s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(139,0,255,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(139,0,255,0.1), 0 0 1px rgba(139,0,255,0.3);
+  }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+
+  .skill-cat {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--purple-accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    background: rgba(139,0,255,0.1);
+    border: 1px solid rgba(139,0,255,0.2);
+    color: var(--white-dim);
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    background: rgba(139,0,255,0.2);
+    color: var(--white);
+    border-color: var(--purple-bright);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--purple-deep); }
+
+  .timeline { position: relative; padding-left: 40px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--purple-bright), rgba(139,0,255,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 56px;
+    animation: fadeInLeft 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -46px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: var(--purple-bright);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(139,0,255,0.15), 0 0 20px var(--purple-bright);
+  }
+
+  .timeline-date {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--purple-accent);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .timeline-org {
+    font-size: 0.95rem;
+    color: var(--purple-glow);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-bullets li {
+    font-size: 0.95rem;
+    color: var(--white-dim);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--purple-bright);
+    font-size: 0.75rem;
+  }
+
+  /* PROJECTS */
+  #projects { background: #000; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+  }
+
+  .project-card {
+    background: var(--black-card);
+    border: 1px solid rgba(139,0,255,0.15);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(139,0,255,0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-card:hover {
+    border-color: rgba(139,0,255,0.4);
+    transform: translateY(-6px);
+    box-shadow: 0 30px 80px rgba(139,0,255,0.15);
+  }
+
+  .project-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--green-cyber);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .project-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--green-cyber);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--green-cyber);
+    animation: pulse 2s infinite;
+  }
+
+  .project-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .project-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .project-features li {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--purple-glow);
+    padding-left: 16px;
+    position: relative;
+    letter-spacing: 0.5px;
+  }
+
+  .project-features li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--purple-bright);
+  }
+
+  /* CERTIFICATIONS */
+  #certifications { background: var(--purple-deep); }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(139,0,255,0.15);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    transition: all 0.3s;
+  }
+
+  .cert-item:hover {
+    border-color: var(--purple-bright);
+    background: rgba(139,0,255,0.05);
+    transform: translateX(6px);
+  }
+
+  .cert-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.78rem;
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .cert-status {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--purple-accent);
+    letter-spacing: 2px;
+  }
+
+  .cert-status.in-progress { color: #ffb300; }
+
+  /* CONTACT */
+  #contact { background: #000; }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-text {
+    font-size: 1.05rem;
+    color: var(--white-dim);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    background: var(--black-card);
+    border: 1px solid rgba(139,0,255,0.15);
+    text-decoration: none;
+    color: var(--white-dim);
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+
+  .contact-link:hover {
+    border-color: var(--purple-bright);
+    color: var(--white);
+    background: rgba(139,0,255,0.08);
+    transform: translateX(8px);
+  }
+
+  .contact-link-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-link-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--purple-accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .contact-link-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Terminal widget */
+  .terminal {
+    background: #050010;
+    border: 1px solid rgba(139,0,255,0.25);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    background: rgba(139,0,255,0.1);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(139,0,255,0.15);
+  }
+
+  .terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .terminal-body {
+    padding: 24px;
+    line-height: 2;
+    color: var(--white-dim);
+    min-height: 300px;
+  }
+
+  .term-line { display: block; }
+  .term-prompt { color: var(--purple-bright); }
+  .term-cmd { color: var(--white); }
+  .term-out { color: var(--green-cyber); padding-left: 20px; }
+  .term-comment { color: rgba(139,0,255,0.5); }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--purple-bright);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(139,0,255,0.15);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    color: var(--purple-bright);
+    letter-spacing: 3px;
+  }
+
+  .footer-copy {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 2px;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) rotate(0deg); }
+    50% { transform: translateY(calc(-50% - 20px)) rotate(5deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--green-cyber); }
+    50% { opacity: 0.5; box-shadow: 0 0 2px var(--green-cyber); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 1px); }
+    40% { transform: translate(2px, -1px); }
+    60% { transform: translate(-1px, 2px); }
+    80% { transform: translate(1px, -2px); }
+    100% { transform: translate(0); }
+  }
+
+  .glitch-hover:hover {
+    animation: glitch 0.3s ease;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 80px 24px; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .hex-deco { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IQ<span>.SEC</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">[ CYBERSECURITY PROFESSIONAL ]</div>
+    <h1 class="hero-name">
+      <span class="line1">Ibrahim</span>
+      <span class="line2">Qasem</span>
+    </h1>
+    <div class="hero-title">Cyber Security Analyst &nbsp;·&nbsp; Threat Management &nbsp;·&nbsp; Penetration Tester</div>
+    <p class="hero-desc">
+      Cybersecurity graduate ranked 2nd in class with hands-on expertise in security monitoring, incident detection & response, threat investigation, and vulnerability assessment across offensive and defensive security domains.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">3.85</div>
+        <div class="stat-label">GPA Score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">#2</div>
+        <div class="stat-label">Class Rank</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Training Programs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- Decorative hex -->
+  <div class="hex-deco">
+    <svg width="320" height="360" viewBox="0 0 320 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="160,10 310,90 310,270 160,350 10,270 10,90" stroke="#8b00ff" stroke-width="1" fill="none"/>
+      <polygon points="160,40 280,110 280,250 160,320 40,250 40,110" stroke="#8b00ff" stroke-width="0.5" fill="none" opacity="0.5"/>
+      <polygon points="160,70 250,130 250,230 160,290 70,230 70,130" stroke="#8b00ff" stroke-width="0.3" fill="none" opacity="0.3"/>
+      <!-- Inner shield icon -->
+      <path d="M160 120 L200 140 L200 185 Q160 205 160 205 Q120 205 120 185 L120 140 Z" stroke="#8b00ff" stroke-width="1.5" fill="rgba(139,0,255,0.05)"/>
+      <path d="M145 165 L155 178 L178 150" stroke="#00ff9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">ABOUT</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div>
+      <p class="about-text reveal">
+        I'm a <strong>cybersecurity graduate</strong> from Amman Arab University with a passion for both offensive and defensive security operations. Ranked <strong>2nd in my class</strong> with a GPA of 3.85, I've supplemented academic knowledge with intensive real-world training programs through NCSC.
+      </p>
+      <br>
+      <p class="about-text reveal">
+        My expertise spans the full <strong>cybersecurity kill chain</strong> — from designing and hardening secure systems, to attacking and exploiting them, to defending and containing breaches. I'm actively working toward the <strong>CDSA certification</strong> and building my own AI-powered red teaming framework.
+      </p>
+      <br>
+      <div class="gpa-badge reveal">
+        <span>✓ GPA 3.85 — RANKED 2ND IN CLASS</span>
+      </div>
+    </div>
+    <div class="about-info reveal">
+      <div class="info-item">
+        <span class="info-key">Location</span>
+        <span class="info-val">Amman, Jordan</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Degree</span>
+        <span class="info-val">B.Sc. Cybersecurity — Amman Arab University</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Email</span>
+        <span class="info-val">ibrahim.qassem250204@gmail.com</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Phone</span>
+        <span class="info-val">+962 782 015 924</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">LinkedIn</span>
+        <span class="info-val">linkedin.com/in/ibrahimqasempt</span>
+      </div>
+      <div class="info-item">
+        <span class="info-key">Languages</span>
+        <span class="info-val">Arabic (Native) &nbsp;·&nbsp; English</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">TECHNICAL SKILLS</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-cat">Security Operations & Monitoring</div>
+      <div class="skill-tags">
+        <span class="tag">Splunk SIEM</span>
+        <span class="tag">ELK Stack</span>
+        <span class="tag">Log Analysis</span>
+        <span class="tag">Incident Triage</span>
+        <span class="tag">MITRE ATT&CK</span>
+        <span class="tag">Threat Detection</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-cat">Risk & Vulnerability Assessment</div>
+      <div class="skill-tags">
+        <span class="tag">Nessus</span>
+        <span class="tag">Nmap</span>
+        <span class="tag">Burp Suite</span>
+        <span class="tag">OWASP</span>
+        <span class="tag">Metasploit</span>
+        <span class="tag">Risk Rating</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔬</div>
+      <div class="skill-cat">Threat Hunting & Investigation</div>
+      <div class="skill-tags">
+        <span class="tag">Wireshark</span>
+        <span class="tag">TCPdump</span>
+        <span class="tag">Malware Analysis</span>
+        <span class="tag">Digital Forensics</span>
+        <span class="tag">Log Hunting</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <div class="skill-cat">Security & Infrastructure</div>
+      <div class="skill-tags">
+        <span class="tag">Linux Admin</span>
+        <span class="tag">Windows Admin</span>
+        <span class="tag">Active Directory</span>
+        <span class="tag">Firewalls / IDS/IPS</span>
+        <span class="tag">Microsoft Azure</span>
+        <span class="tag">VPNs</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-cat">Networking</div>
+      <div class="skill-tags">
+        <span class="tag">TCP/IP</span>
+        <span class="tag">DNS</span>
+        <span class="tag">VLANs</span>
+        <span class="tag">OSPF</span>
+        <span class="tag">OSI Model</span>
+        <span class="tag">SSH / VPN</span>
+        <span class="tag">Routing & Switching</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-cat">Scripting & Automation</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Bash</span>
+        <span class="tag">PowerShell</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">C++</span>
+        <span class="tag">Java</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">EXPERIENCE & TRAINING</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="timeline">
+    
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">JULY 2025 — NOVEMBER 2025</div>
+      <div class="timeline-role">Nashama Bootcamp 8</div>
+      <div class="timeline-org">National Cybersecurity Center (NCSC)</div>
+      <ul class="timeline-bullets">
+        <li>Strengthened practical expertise in Linux and Windows security administration across hybrid environments.</li>
+        <li>Conducted network and protocol analysis using Wireshark, TCPdump, and Nmap; applied cryptography concepts (encryption, hashing, steganography).</li>
+        <li>Practiced offensive and defensive techniques including threat detection and mitigation strategies.</li>
+        <li>Gained exposure to Microsoft Azure cloud security fundamentals.</li>
+        <li>Automated security tasks using Bash, Python, PowerShell, and JavaScript.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">FEBRUARY 2025 — APRIL 2025</div>
+      <div class="timeline-role">Masar Training Program</div>
+      <div class="timeline-org">National Cybersecurity Center (NCSC)</div>
+      <ul class="timeline-bullets">
+        <li>Performed web penetration testing using Burp Suite and OWASP methodologies; identified vulnerabilities, assigned risk ratings, and provided remediation guidance.</li>
+        <li>Practiced exploitation techniques using Metasploit and vulnerability scanning with Nessus and Nmap.</li>
+        <li>Developed SOC skills including incident monitoring, detection, and response using Splunk.</li>
+        <li>Practiced digital forensics techniques for investigating potential security breaches.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">MARCH 2022 — JUNE 2025</div>
+      <div class="timeline-role">B.Sc. Cybersecurity</div>
+      <div class="timeline-org">Amman Arab University &nbsp;·&nbsp; GPA 3.85 — Ranked 2nd</div>
+      <ul class="timeline-bullets">
+        <li>Comprehensive study of networks, ethical hacking, cryptography, and digital forensics.</li>
+        <li>Active Directory management, infrastructure security, and database administration (MySQL, Oracle).</li>
+        <li>Programming across C++, Java, Python, JavaScript, and PHP.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">PROJECTS</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal glitch-hover">
+      <div class="project-badge">Active Development</div>
+      <div class="project-name">ScorpionCyberOps</div>
+      <p class="project-desc">
+        An AI-assisted red teaming framework designed to automate penetration testing tasks end-to-end, from initial reconnaissance through post-exploitation reporting.
+      </p>
+      <ul class="project-features">
+        <li>Reverse Shell Generator — multi-type shell support</li>
+        <li>AI-Based Attack Host Suggester</li>
+        <li>Agent Interface with GUI for remote system access</li>
+        <li>AI Executor — natural language command execution</li>
+        <li>One-click predefined attack operations</li>
+        <li>Modular architecture for extension</li>
+      </ul>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">AI/ML</span>
+        <span class="tag">Red Teaming</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal glitch-hover">
+      <div class="project-badge">Completed</div>
+      <div class="project-name">Nashama Bootcamp 8 Capstone</div>
+      <p class="project-desc">
+        A full-cycle cybersecurity project covering system design, offensive penetration testing, and defensive incident response within a hybrid lab environment.
+      </p>
+      <ul class="project-features">
+        <li>Built hybrid Windows/Ubuntu lab with Node.js, Samba, FTP</li>
+        <li>Full pentest: exploitation, lateral movement, privilege escalation</li>
+        <li>Red Team report with CVE-2025-5548, CVE-2018-11652 findings</li>
+        <li>Splunk SIEM log pipeline and incident response report</li>
+        <li>MITRE ATT&CK Navigator TTP mapping</li>
+        <li>Effective mitigations and CVE patching</li>
+      </ul>
+      <div class="skill-tags">
+        <span class="tag">Splunk</span>
+        <span class="tag">MITRE ATT&CK</span>
+        <span class="tag">Pentest</span>
+        <span class="tag">IR</span>
+        <span class="tag">CVE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">CERTIFICATIONS</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cert-grid">
+    <div class="cert-item reveal">
+      <div class="cert-icon">🎯</div>
+      <div>
+        <div class="cert-name">CRTA</div>
+        <div class="cert-status">Certified Red Team Analyst — CyberWarfare</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">⏳</div>
+      <div>
+        <div class="cert-name">CDSA</div>
+        <div class="cert-status in-progress">In Preparation — Certified Defensive Security Analyst</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">🏆</div>
+      <div>
+        <div class="cert-name">CCEP</div>
+        <div class="cert-status">Certified Cybersecurity Educator Professional — Red Team Leaders</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <div class="cert-name">CCNA Networking</div>
+        <div class="cert-status">60-Hour Program — The Hope International Edu.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">CONTACT</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-inner">
+    <div>
+      <p class="contact-text reveal">
+        I'm actively seeking opportunities in cybersecurity — SOC analysis, penetration testing, threat management, or GRC roles. Open to full-time positions and collaborations across Jordan and remotely.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:ibrahim.qassem250204@gmail.com" class="contact-link reveal">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">ibrahim.qassem250204@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+962782015924" class="contact-link reveal">
+          <div class="contact-link-icon">📞</div>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-val">+962 782 015 924</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/ibrahimqasempt" target="_blank" class="contact-link reveal">
+          <div class="contact-link-icon">🔗</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/ibrahimqasempt</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link reveal">
+          <div class="contact-link-icon">📍</div>
+          <div>
+            <div class="contact-link-label">Location</div>
+            <div class="contact-link-val">Amman, Jordan</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Terminal -->
+    <div class="reveal">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot" style="background:#ff5f57"></div>
+          <div class="terminal-dot" style="background:#febc2e"></div>
+          <div class="terminal-dot" style="background:#28c840"></div>
+          <span style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;color:rgba(255,255,255,0.3);margin-left:8px;letter-spacing:2px">ibrahim@portfolio ~ </span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">IQ.SEC</div>
+  <div class="footer-copy">© 2026 IBRAHIM QASEM · ALL RIGHTS RESERVED</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) *.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  document.querySelectorAll('a, button, .skill-card, .project-card, .cert-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1.8)';
+      cursorRing.style.width = '56px';
+      cursorRing.style.height = '56px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursorRing.style.width = '36px';
+      cursorRing.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Terminal typewriter
+  const lines = [
+    { type: 'prompt', cmd: 'whoami' },
+    { type: 'out', text: 'ibrahim_qasem // cyber_security_analyst' },
+    { type: 'prompt', cmd: 'cat skills.txt | grep -i "top"' },
+    { type: 'out', text: '> Splunk SIEM · MITRE ATT&CK · Burp Suite' },
+    { type: 'out', text: '> Metasploit · Nessus · Wireshark · Python' },
+    { type: 'prompt', cmd: 'echo $STATUS' },
+    { type: 'out', text: 'OPEN_TO_WORK=true' },
+    { type: 'prompt', cmd: 'contact --now' },
+    { type: 'out', text: '✓ ibrahim.qassem250204@gmail.com' },
+    { type: 'comment', text: '# Ready to contribute to your security team' },
+  ];
+
+  const body = document.getElementById('terminal-body');
+  let lineIdx = 0;
+  let charIdx = 0;
+  let currentEl = null;
+
+  function renderNext() {
+    if (lineIdx >= lines.length) {
+      // show blinking cursor at end
+      const blink = document.createElement('span');
+      blink.className = 'cursor-blink';
+      body.appendChild(blink);
+      return;
+    }
+    const l = lines[lineIdx];
+    const span = document.createElement('span');
+    span.className = 'term-line';
+
+    if (l.type === 'prompt') {
+      span.innerHTML = '<span class="term-prompt">▸ ibrahim@portfolio:~$</span> <span class="term-cmd"></span>';
+      body.appendChild(span);
+      currentEl = span.querySelector('.term-cmd');
+      typeText(l.cmd, () => { lineIdx++; charIdx = 0; setTimeout(renderNext, 200); });
+    } else if (l.type === 'out') {
+      span.className = 'term-line term-out';
+      span.textContent = '';
+      body.appendChild(span);
+      currentEl = span;
+      typeText(l.text, () => { lineIdx++; charIdx = 0; setTimeout(renderNext, 80); });
+    } else if (l.type === 'comment') {
+      span.className = 'term-line term-comment';
+      span.textContent = '';
+      body.appendChild(span);
+      currentEl = span;
+      typeText(l.text, () => { lineIdx++; charIdx = 0; setTimeout(renderNext, 80); });
+    }
+  }
+
+  function typeText(text, cb) {
+    if (charIdx < text.length) {
+      currentEl.textContent += text[charIdx];
+      charIdx++;
+      setTimeout(() => typeText(text, cb), 40);
+    } else {
+      cb();
+    }
+  }
+
+  setTimeout(renderNext, 1200);
+</script>
+</body>
+</html>
